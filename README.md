@@ -10,6 +10,36 @@ Layer-wise sparsity allocation improves unstructured post-training pruning of la
 
 **Overview of NS-UDPD.** (a) DKNS combines squared weights, input-activation second moments, and squared output-NLL-gradient energies into per-weight proxy deletion costs, which candidate deletion masks select and aggregate into linear-level state costs. (b) UDPD jointly selects layer-wise sparsities while bounding every cumulative depth-prefix cost by the uniform prefix bound, preventing the shallow-layer cost concentration permitted by Cost-Only Allocation.
 
+## Repository Structure
+
+```text
+.
+├── run.sh
+├── ns_udpd/
+│   ├── __init__.py
+│   ├── dkns.py
+│   ├── gradients.py
+│   ├── layers.py
+│   └── udpd.py
+├── pruners/
+│   ├── __init__.py
+│   └── wanda.py
+├── experiments/
+│   ├── __init__.py
+│   ├── allocate.py
+│   ├── data.py
+│   └── evaluate.py
+├── figures/
+│   └── overview.png
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+For each configuration, `run.sh` calls `experiments.allocate` to select layer-wise sparsities, then `experiments.evaluate` to prune the model with Wanda and compute WikiText-2 perplexity.
+
+[Entry point](run.sh) · [Model loading](experiments/__init__.py) · [C4 sampling](experiments/data.py) · [DKNS](ns_udpd/dkns.py) · [UDPD](ns_udpd/udpd.py) · [Wanda](pruners/wanda.py) · [WikiText-2 PPL](experiments/evaluate.py)
+
 ## Installation
 
 ```bash
