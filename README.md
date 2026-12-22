@@ -53,7 +53,11 @@ python -m pip install -r requirements.txt
 - **Calibration dataset** — [C4](https://huggingface.co/datasets/allenai/c4)
 - **Evaluation dataset** — [WikiText-2](https://huggingface.co/datasets/Salesforce/wikitext)
 
-## Usage
+## Quick Start
+
+| Model | Mask | Target sparsity | Calibration | Evaluation |
+| --- | --- | --- | --- | --- |
+| Qwen3.5-4B | Unstructured | 40%, 50%, 60%, 70% | 128 C4 sequences of 2,048 tokens | WikiText-2 test PPL |
 
 ```bash
 bash run.sh
