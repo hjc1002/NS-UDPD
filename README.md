@@ -38,8 +38,6 @@ Layer-wise sparsity allocation improves unstructured post-training pruning of la
 
 For each configuration, `run.sh` calls `experiments.allocate` to select layer-wise sparsities, then `experiments.evaluate` to prune the model with Wanda and compute WikiText-2 perplexity.
 
-[Entry point](run.sh) · [Model loading](experiments/__init__.py) · [C4 sampling](experiments/data.py) · [DKNS](ns_udpd/dkns.py) · [UDPD](ns_udpd/udpd.py) · [Wanda](pruners/wanda.py) · [WikiText-2 PPL](experiments/evaluate.py)
-
 ## Installation
 
 ```bash
